@@ -1,13 +1,15 @@
 import cv2
+from camera.camera import Camera
 
 # create connection to default camera
-camera = cv2.VideoCapture(0)
+camera = Camera(0)
 
 # while camera is running
-while camera.isOpened():
-    # frame image is NumPy-style (OpenCV uses BGR, not RGB)
-    # get the frame
+while camera.is_opened():
     ret, frame = camera.read()
+
+    # mirror the frame
+    frame = cv2.flip(frame, 1)
 
     # if frame failed, stop
     if not ret:
@@ -15,7 +17,7 @@ while camera.isOpened():
         break
 
     # show frame
-    cv2.imshow("Camera", frame)
+    cv2.imshow("Gesture Control", frame)
 
     # if q (quit) key pressed, stop
     if cv2.waitKey(1) == ord('q'):
