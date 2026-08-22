@@ -4,6 +4,7 @@ import time
 from camera.camera import Camera
 from tracking.hand_tracker import HandTracker
 from tracking.hand_renderer import draw_hand_landmarks
+from gestures.finger_counter import count_fingers
 
 # create connection to default camera
 camera = Camera(0)
@@ -31,8 +32,18 @@ while camera.is_opened():
     result = tracker.detect(frame, timestamp_ms)
 
     # loop in case frame contains 0, 1, or 2 hands
-    for hand_landmarks in result.hand_landmarks:
-        draw_hand_landmarks(frame, hand_landmarks)
+    for hand_landmarks, handedness_data in zip(
+        result.hand_landmarks,
+        result.handedness
+    ):
+        frame = draw_hand_landmarks(frame, hand_landmarks)
+
+        # either "Right" or "Left"
+        handedness = handedness_data[0].category_name
+        finger_count = count_fingers(hand_landmarks, handedness)
+
+        # testing purposes
+        print(f"{handedness} hand: {finger_count}")
 
     # show frame
     cv2.imshow("Gesture Control", frame)
