@@ -40,6 +40,13 @@ while camera.is_opened():
 
         # either "Right" or "Left"
         handedness = handedness_data[0].category_name
+
+        # since camera is mirrored, switch left and right
+        if handedness == "Left":
+            handedness = "Right"
+        else:
+            handedness = "Left"
+
         finger_count = count_fingers(hand_landmarks, handedness)
 
         # testing purposes

@@ -45,10 +45,10 @@ def count_fingers(hand_landmarks, handedness):
     thumb_pip = hand_landmarks[3]
 
     if handedness == "Right":
-        if thumb_tip.x > thumb_pip.x:
+        if thumb_tip.x < thumb_pip.x:
             count += 1
     elif handedness == "Left":
-        if thumb_tip.x < thumb_pip.x:
+        if thumb_tip.x > thumb_pip.x:
             count += 1
         
     return count
