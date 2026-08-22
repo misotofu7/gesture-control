@@ -73,7 +73,7 @@ def draw_hand_landmarks(frame, hand_landmarks):
             points[start],
             points[end],
             (255, 255, 255),    # white color connection lines
-            5                   # line thickness
+            3                   # line thickness
         )
 
     # draw landmark dots
@@ -81,7 +81,7 @@ def draw_hand_landmarks(frame, hand_landmarks):
         cv2.circle(
             frame,
             point,
-            7,                  # radius
+            5,                  # radius
             (0, 255, 0),        # green color landmark dots
             -1                  # fill circle
         )
