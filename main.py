@@ -3,6 +3,7 @@ import time
 
 from camera.camera import Camera
 from tracking.hand_tracker import HandTracker
+from tracking.hand_renderer import draw_hand_landmarks
 
 # create connection to default camera
 camera = Camera(0)
@@ -29,9 +30,9 @@ while camera.is_opened():
     # pass frame and timestamp to HandTracker and save detection results
     result = tracker.detect(frame, timestamp_ms)
 
-    # testing purposes
-    if result.hand_landmarks:
-        print("Hand successfully detected!")
+    # loop in case frame contains 0, 1, or 2 hands
+    for hand_landmarks in result.hand_landmarks:
+        draw_hand_landmarks(frame, hand_landmarks)
 
     # show frame
     cv2.imshow("Gesture Control", frame)

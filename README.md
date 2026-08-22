@@ -56,8 +56,8 @@ Additional tools and libraries may be added as the project develops.
 
 Current focus:
 
-- [ ] Set up webcam input
-- [ ] Detect and track hands
+- [x] Set up webcam input
+- [x] Detect and track hands
 - [ ] Display hand landmarks
 - [ ] Recognize finger counts
 - [ ] Implement first desktop command
