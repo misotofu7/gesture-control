@@ -58,8 +58,8 @@ Current focus:
 
 - [x] Set up webcam input
 - [x] Detect and track hands
-- [ ] Display hand landmarks
-- [ ] Recognize finger counts
+- [x] Display hand landmarks
+- [x] Recognize finger counts
 - [ ] Implement first desktop command
 
 Future functionality will be added incrementally as individual features.
